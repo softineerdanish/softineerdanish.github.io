@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UE5 Multiplayer Networking Demo · Asif Tanjim</title>
+<meta name="description" content="Listen-server multiplayer demo in Unreal Engine 5 and C++: Server RPCs, server-side validation, replicated PlayerState and pickups, room-code sessions and seamless travel.">
+<meta property="og:title" content="UE5 Multiplayer Networking Demo · Asif Tanjim">
+<meta property="og:description" content="Server-authoritative listen-server multiplayer in Unreal Engine 5 and C++.">
+<meta property="og:image" content="https://i.ytimg.com/vi/h46SVSHWcTY/hqdefault.jpg">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230E1013'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='16' fill='%23F5A524' text-anchor='middle'%3EAT%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;family=Space+Grotesk:wght@500;700&amp;display=swap">
+<style>
+:root{--bg:#0E1013;--panel:#15181D;--line:#23272E;--text:#ECEDEF;--muted:#A8AEB7;--soft:#C9CDD3;--dim:#8C939D;--accent:#F5A524}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6}
+a{color:var(--soft);text-decoration:none}
+a:hover{color:#fff}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:960px;margin:0 auto;padding:0 32px}
+header{max-width:1200px;margin:0 auto;padding:24px 32px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+.brand{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;color:var(--text)}
+.mono{font-family:'JetBrains Mono',monospace}
+.eyebrow{font-size:13px;color:var(--accent);letter-spacing:.06em;margin:0 0 16px}
+h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(34px,5vw,56px);line-height:1.08;letter-spacing:-.02em;margin:0}
+h2{font-family:'Space Grotesk',sans-serif;font-size:28px;letter-spacing:-.01em;margin:0 0 20px}
+h3{font-size:17px;font-weight:600;margin:0 0 12px}
+.lead{font-size:19px;color:var(--muted);max-width:720px;margin:20px 0 0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px;font-size:12px}
+.meta span{background:#1F2329;color:var(--soft);padding:5px 10px;border-radius:6px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{font-weight:600;font-size:15px;padding:13px 22px;border-radius:8px}
+.btn.primary{background:var(--accent);color:var(--bg)}
+.btn.primary:hover{color:var(--bg);background:#FFB938}
+.btn.ghost{border:1px solid #3A3F47;color:var(--text)}
+.video{margin:48px 0 0;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#1C2027}
+.video iframe{width:100%;height:100%;border:0;display:block}
+section{padding:56px 0 0}
+.cols{display:flex;flex-wrap:wrap;gap:24px}
+.panel{flex:1 1 360px;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px}
+.panel ul{margin:0;padding-left:18px;color:var(--muted)}
+.panel li{margin:6px 0}
+ol.flow{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.flow li{counter-increment:s;display:flex;gap:16px;padding:16px 0;border-top:1px solid var(--line);color:var(--muted)}
+ol.flow li::before{content:counter(s,decimal-leading-zero);font-family:'JetBrains Mono',monospace;color:var(--accent);font-size:14px;padding-top:2px;flex:0 0 28px}
+ol.flow b{color:var(--text);font-weight:600}
+.problem{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:28px}
+.problem p{margin:0 0 14px;color:var(--muted)}
+.problem p:last-child{margin:0}
+.problem .label{font-size:12px;color:var(--dim);letter-spacing:.06em;display:block;margin-bottom:4px}
+code{font-family:'JetBrains Mono',monospace;font-size:.9em;background:#1F2329;color:var(--soft);padding:2px 6px;border-radius:4px}
+footer{max-width:960px;margin:0 auto;padding:72px 32px 56px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;color:var(--dim);font-size:14px}
+</style>
+</head>
+<body>
+<header>
+<a class="brand" href="../../">Asif Tanjim</a>
+<nav aria-label="Main" style="display:flex;gap:28px;font-size:15px"><a href="../../#work">All projects</a><a href="../../#contact">Contact</a></nav>
+</header>
+
+<main class="wrap">
+<p class="eyebrow mono">PROJECT 01 · MULTIPLAYER</p>
+<h1>UE5 Multiplayer Networking Demo</h1>
+<p class="lead">A listen-server multiplayer demo where gameplay is server-authoritative: clients send requests, the server validates them, and the result replicates back to every player.</p>
+<div class="meta mono"><span>Unreal Engine 5</span><span>C++</span><span>Blueprints / UMG</span><span>Listen server</span><span>2026</span></div>
+<div class="btns">
+<a class="btn primary" href="https://github.com/rootcoode56/UE5-Multiplayer-Networking-Demo">Code on GitHub</a>
+<a class="btn ghost" href="https://youtu.be/h46SVSHWcTY">Watch on YouTube</a>
+</div>
+
+<div class="video">
+<iframe src="https://www.youtube-nocookie.com/embed/h46SVSHWcTY" title="UE5 Multiplayer Networking Demo video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
+</div>
+
+<section>
+<h2>What I built</h2>
+<div class="cols">
+<div class="panel">
+<h3>C++: networking and gameplay</h3>
+<ul>
+<li>MultiplayerSessionSubsystem for session management and room-code matchmaking</li>
+<li>GameMode and GameInstance integration</li>
+<li>Character interaction logic with Server RPCs and server-side distance validation</li>
+<li>ReplicatedSwitch and ReplicatedPickup actors</li>
+<li>Custom PlayerState replication</li>
+<li>Seamless travel and player-readiness synchronization</li>
+</ul>
+</div>
+<div class="panel">
+<h3>Blueprints and UMG: presentation</h3>
+<ul>
+<li>Host and client menus</li>
+<li>Room-code input</li>
+<li>Loading and error screens</li>
+<li>Demo HUD</li>
+<li>Network-role identification</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section>
+<h2>How an interaction flows</h2>
+<ol class="flow">
+<li><span><b>Client input stays on the client.</b> The player presses interact near a switch or pickup.</span></li>
+<li><span><b>The character sends a Server RPC.</b> The client asks; it never changes gameplay state itself.</span></li>
+<li><span><b>The server validates the request.</b> It checks the player's distance to the actor and rejects anything out of range.</span></li>
+<li><span><b>The server changes the replicated state</b> on the switch, pickup or PlayerState.</span></li>
+<li><span><b>Clients receive the update.</b> The HUD refreshes through delegates instead of per-frame polling.</span></li>
+</ol>
+</section>
+
+<section>
+<h2>Hardest problem</h2>
+<div class="problem">
+<p><span class="label mono">PROBLEM</span>Moving host and client into the gameplay map together. At first, clients lost their connection or hit missing-level errors during travel.</p>
+<p><span class="label mono">SOLUTION</span>I added player-readiness checks with <code>HasClientLoadedCurrentWorld()</code>, a short stabilization delay, and seamless server travel.</p>
+<p><span class="label mono">RESULT</span>Both players now transition into the map reliably.</p>
+</div>
+</section>
+</main>
+
+<footer>
+<a href="../../#work">← All projects</a>
+<span>© 2026 QM Asif Tanjim · <a href="mailto:asiftanjim59@gmail.com">asiftanjim59@gmail.com</a></span>
+</footer>
+</body>
+</html>

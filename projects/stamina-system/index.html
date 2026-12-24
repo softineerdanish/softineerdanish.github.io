@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gameplay Systems Engineering · Asif Tanjim</title>
+<meta name="description" content="A reusable stamina system for Unreal Engine 5 in C++: an Actor Component that broadcasts changes through multicast delegates, so the UI updates without Tick.">
+<meta property="og:title" content="Gameplay Systems Engineering · Asif Tanjim">
+<meta property="og:description" content="A reusable stamina system for Unreal Engine 5 in C++: an Actor Component that broadcasts changes through multicast delegates, so the UI updates without Tick.">
+<meta property="og:image" content="https://i.ytimg.com/vi/uC3eaT0EXSg/hqdefault.jpg">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230E1013'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='16' fill='%23F5A524' text-anchor='middle'%3EAT%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;family=Space+Grotesk:wght@500;700&amp;display=swap">
+<style>
+:root{--bg:#0E1013;--panel:#15181D;--line:#23272E;--text:#ECEDEF;--muted:#A8AEB7;--soft:#C9CDD3;--dim:#8C939D;--accent:#F5A524}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6}
+a{color:var(--soft);text-decoration:none}
+a:hover{color:#fff}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:960px;margin:0 auto;padding:0 32px}
+header{max-width:1200px;margin:0 auto;padding:24px 32px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+.brand{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;color:var(--text)}
+.mono{font-family:'JetBrains Mono',monospace}
+.eyebrow{font-size:13px;color:var(--accent);letter-spacing:.06em;margin:0 0 16px}
+h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(34px,5vw,56px);line-height:1.08;letter-spacing:-.02em;margin:0}
+h2{font-family:'Space Grotesk',sans-serif;font-size:28px;letter-spacing:-.01em;margin:0 0 20px}
+h3{font-size:17px;font-weight:600;margin:0 0 12px}
+.lead{font-size:19px;color:var(--muted);max-width:720px;margin:20px 0 0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px;font-size:12px}
+.meta span{background:#1F2329;color:var(--soft);padding:5px 10px;border-radius:6px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{font-weight:600;font-size:15px;padding:13px 22px;border-radius:8px}
+.btn.primary{background:var(--accent);color:var(--bg)}
+.btn.primary:hover{color:var(--bg);background:#FFB938}
+.btn.ghost{border:1px solid #3A3F47;color:var(--text)}
+.video{margin:48px 0 0;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#1C2027}
+.video iframe{width:100%;height:100%;border:0;display:block}
+section{padding:56px 0 0}
+.cols{display:flex;flex-wrap:wrap;gap:24px}
+.panel{flex:1 1 360px;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px}
+.panel ul{margin:0;padding-left:18px;color:var(--muted)}
+.panel li{margin:6px 0}
+ol.flow{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.flow li{counter-increment:s;display:flex;gap:16px;padding:16px 0;border-top:1px solid var(--line);color:var(--muted)}
+ol.flow li::before{content:counter(s,decimal-leading-zero);font-family:'JetBrains Mono',monospace;color:var(--accent);font-size:14px;padding-top:2px;flex:0 0 28px}
+ol.flow b{color:var(--text);font-weight:600}
+.problem{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:28px}
+.problem p{margin:0 0 14px;color:var(--muted)}
+.problem p:last-child{margin:0}
+.problem .label{font-size:12px;color:var(--dim);letter-spacing:.06em;display:block;margin-bottom:4px}
+code{font-family:'JetBrains Mono',monospace;font-size:.9em;background:#1F2329;color:var(--soft);padding:2px 6px;border-radius:4px}
+footer{max-width:960px;margin:0 auto;padding:72px 32px 56px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;color:var(--dim);font-size:14px}
+</style>
+</head>
+<body>
+<header>
+<a class="brand" href="../../">Asif Tanjim</a>
+<nav aria-label="Main" style="display:flex;gap:28px;font-size:15px"><a href="../../#work">All projects</a><a href="../../#contact">Contact</a></nav>
+</header>
+
+<main class="wrap">
+<p class="eyebrow mono">PROJECT 02 · GAMEPLAY SYSTEMS</p>
+<h1>Gameplay Systems Engineering</h1>
+<p class="lead">A reusable stamina system built as a C++ Actor Component. Every change is broadcast through multicast delegates, so the UI reacts to events instead of checking the value every frame.</p>
+<div class="meta mono"><span>Unreal Engine 5</span><span>C++</span><span>Actor Component</span><span>Multicast delegates</span><span>2025</span></div>
+<div class="btns">
+<a class="btn primary" href="https://github.com/rootcoode56/UE5-Gameplay-Stamina-System">Code on GitHub</a>
+<a class="btn ghost" href="https://youtu.be/uC3eaT0EXSg">Watch on YouTube</a>
+</div>
+
+<div class="video">
+<iframe src="https://www.youtube-nocookie.com/embed/uC3eaT0EXSg" title="Gameplay Systems Engineering video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
+</div>
+
+<section>
+<h2>What I built</h2>
+<div class="cols">
+<div class="panel">
+<h3>The stamina component</h3>
+<ul>
+<li>An encapsulated, reusable C++ Actor Component that manages a character attribute</li>
+<li>Multicast delegates that broadcast every stamina change</li>
+<li>UI updates driven by those events, with no Tick and no property bindings</li>
+</ul>
+</div>
+<div class="panel">
+<h3>Why it's built this way</h3>
+<ul>
+<li>It is self-contained, so it can be reused on other characters</li>
+<li>Nothing runs per frame just to keep the UI in sync</li>
+<li>The UI depends on the component's events, not the other way round, so either side can change without breaking the other</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section>
+<h2>How a stamina change flows</h2>
+<ol class="flow">
+<li><span><b>The component owns the value.</b> Only the stamina component changes it.</span></li>
+<li><span><b>A change triggers a broadcast.</b> The component fires a multicast delegate with the new state.</span></li>
+<li><span><b>Listeners react.</b> The UI, and anything else bound to the delegate, updates once, at the moment of change.</span></li>
+</ol>
+</section>
+</main>
+
+<footer>
+<a href="../../#work">← All projects</a>
+<span>© 2026 QM Asif Tanjim · <a href="mailto:asiftanjim59@gmail.com">asiftanjim59@gmail.com</a></span>
+</footer>
+</body>
+</html>

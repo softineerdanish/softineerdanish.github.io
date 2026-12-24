@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InterviewSim · Asif Tanjim</title>
+<meta name="description" content="InterviewSim, an AI-powered virtual interview simulator in Unreal Engine 5. Asif Tanjim led the project and built the interview state machine, session manager and module integration.">
+<meta property="og:title" content="InterviewSim · Asif Tanjim">
+<meta property="og:description" content="InterviewSim, an AI-powered virtual interview simulator in Unreal Engine 5. Asif Tanjim led the project and built the interview state machine, session manager and module integration.">
+<meta property="og:image" content="https://i.ytimg.com/vi/bbIqlUCHXxI/hqdefault.jpg">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230E1013'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='16' fill='%23F5A524' text-anchor='middle'%3EAT%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;family=Space+Grotesk:wght@500;700&amp;display=swap">
+<style>
+:root{--bg:#0E1013;--panel:#15181D;--line:#23272E;--text:#ECEDEF;--muted:#A8AEB7;--soft:#C9CDD3;--dim:#8C939D;--accent:#F5A524}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6}
+a{color:var(--soft);text-decoration:none}
+a:hover{color:#fff}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:960px;margin:0 auto;padding:0 32px}
+header{max-width:1200px;margin:0 auto;padding:24px 32px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+.brand{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;color:var(--text)}
+.mono{font-family:'JetBrains Mono',monospace}
+.eyebrow{font-size:13px;color:var(--accent);letter-spacing:.06em;margin:0 0 16px}
+h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(34px,5vw,56px);line-height:1.08;letter-spacing:-.02em;margin:0}
+h2{font-family:'Space Grotesk',sans-serif;font-size:28px;letter-spacing:-.01em;margin:0 0 20px}
+h3{font-size:17px;font-weight:600;margin:0 0 12px}
+.lead{font-size:19px;color:var(--muted);max-width:720px;margin:20px 0 0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px;font-size:12px}
+.meta span{background:#1F2329;color:var(--soft);padding:5px 10px;border-radius:6px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{font-weight:600;font-size:15px;padding:13px 22px;border-radius:8px}
+.btn.primary{background:var(--accent);color:var(--bg)}
+.btn.primary:hover{color:var(--bg);background:#FFB938}
+.btn.ghost{border:1px solid #3A3F47;color:var(--text)}
+.video{margin:48px 0 0;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#1C2027}
+.video iframe{width:100%;height:100%;border:0;display:block}
+section{padding:56px 0 0}
+.cols{display:flex;flex-wrap:wrap;gap:24px}
+.panel{flex:1 1 360px;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px}
+.panel ul{margin:0;padding-left:18px;color:var(--muted)}
+.panel li{margin:6px 0}
+ol.flow{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.flow li{counter-increment:s;display:flex;gap:16px;padding:16px 0;border-top:1px solid var(--line);color:var(--muted)}
+ol.flow li::before{content:counter(s,decimal-leading-zero);font-family:'JetBrains Mono',monospace;color:var(--accent);font-size:14px;padding-top:2px;flex:0 0 28px}
+ol.flow b{color:var(--text);font-weight:600}
+.problem{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:28px}
+.problem p{margin:0 0 14px;color:var(--muted)}
+.problem p:last-child{margin:0}
+.problem .label{font-size:12px;color:var(--dim);letter-spacing:.06em;display:block;margin-bottom:4px}
+code{font-family:'JetBrains Mono',monospace;font-size:.9em;background:#1F2329;color:var(--soft);padding:2px 6px;border-radius:4px}
+footer{max-width:960px;margin:0 auto;padding:72px 32px 56px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;color:var(--dim);font-size:14px}
+</style>
+</head>
+<body>
+<header>
+<a class="brand" href="../../">Asif Tanjim</a>
+<nav aria-label="Main" style="display:flex;gap:28px;font-size:15px"><a href="../../#work">All projects</a><a href="../../#contact">Contact</a></nav>
+</header>
+
+<main class="wrap">
+<p class="eyebrow mono">PROJECT 04 · AI SIMULATION · TEAM LEAD</p>
+<h1>InterviewSim</h1>
+<p class="lead">An AI-powered virtual interview simulator built in Unreal Engine 5 by a four-person team at North South University. I led the project and owned the core interview architecture, the interview state machine and the integration of every module.</p>
+<div class="meta mono"><span>Unreal Engine 5</span><span>C++</span><span>State machine</span><span>Team of 4</span><span>01/2026 – 08/2026</span></div>
+<div class="btns">
+<span class="btn ghost" style="color:#A8AEB7">Code private (university project)</span>
+<a class="btn ghost" href="https://youtu.be/bbIqlUCHXxI">Watch on YouTube</a>
+</div>
+
+<div class="video">
+<iframe src="https://www.youtube-nocookie.com/embed/bbIqlUCHXxI" title="InterviewSim video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
+</div>
+
+<section>
+<h2>What I built</h2>
+<div class="cols">
+<div class="panel">
+<h3>Interview architecture</h3>
+<ul>
+<li>Interview FSM and Session Manager controlling the lifecycle, stage progression, timing and answer handling</li>
+<li>Practice and Assessment modes</li>
+<li>Integration of my teammates' modules into one runtime pipeline</li>
+<li>Error handling and reconnection, so an interview keeps its progress when an external service fails</li>
+</ul>
+</div>
+<div class="panel">
+<h3>Recognition</h3>
+<ul>
+<li>Selected as one of 21 projects at the NSU ACM Innovation Challenge, Season 20</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section>
+<h2>Hardest problem</h2>
+<div class="problem">
+<p><span class="label mono">PROBLEM</span>The interview state machine had to drive several modules that teammates built independently: AI question generation, the conversational-AI service and evaluation. They relied on asynchronous operations and external services, which made it hard to keep the interview moving through its stages correctly.</p>
+<p><span class="label mono">SOLUTION</span>I centralized interview lifecycle management in the Session Manager, kept state transitions controlled, coordinated communication between the modules, and added error handling and reconnection.</p>
+<p><span class="label mono">RESULT</span>Interview progress is preserved and the flow stays consistent, even when an external service fails.</p>
+</div>
+</section>
+
+<section>
+<h2>Team</h2>
+<ol class="flow">
+<li><span><b>Asif Tanjim</b>: project lead, core architecture, interview FSM and system integration</span></li>
+<li><span><b>Nazia Tasmin</b>: AI question generation</span></li>
+<li><span><b>Nowren Mahjabin Khan</b>: evaluation, feedback and reporting</span></li>
+<li><span><b>Nawshin Kabir</b>: UI/UX and document processing</span></li>
+</ol>
+<p style="color:#8C939D;font-size:15px;margin:20px 0 0">The source code is private to North South University.</p>
+</section>
+</main>
+
+<footer>
+<a href="../../#work">← All projects</a>
+<span>© 2026 QM Asif Tanjim · <a href="mailto:asiftanjim59@gmail.com">asiftanjim59@gmail.com</a></span>
+</footer>
+</body>
+</html>

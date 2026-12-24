@@ -21,13 +21,19 @@ html{scroll-behavior:smooth}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
 </style>
 <style>
+.card{position:relative;transition:border-color .2s}
+.card:hover{border-color:#3A3F47 !important}
+.card-link{color:inherit}
+.card-link::after{content:"";position:absolute;inset:0;z-index:1}
+.card-link:hover{color:#FFFFFF}
+.card-actions{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:4px}
+.card-actions a{color:#F5A524;font-weight:500;font-size:15px}
+.card-actions a:hover{color:#FFB938}
+.thumb{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#1C2027}
 .clip img,.clip video{width:100%;height:100%;object-fit:cover;display:block}
 </style>
 </head>
 <body>
-<!-- PROJECT CLIPS: each grey box below has class="clip". To show a clip, replace the text inside it, e.g.
-     <video src="assets/multiplayer.mp4" autoplay muted loop playsinline></video>
-     or <img src="assets/multiplayer.gif" alt="Two clients picking up replicated items"> -->
 <div style="background: #0E1013; color: #ECEDEF; font-family: Inter, system-ui, sans-serif; min-height: 100vh">
 
 <header style="max-width: 1200px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center">
@@ -69,68 +75,67 @@ html{scroll-behavior:smooth}
 <p style="font-size: 18px; color: #A8AEB7; margin: 12px 0 40px; max-width: 620px; line-height: 1.6">Gameplay systems I designed and built, from networking to AI.</p>
 
 <div style="display: flex; flex-wrap: wrap; gap: 24px">
-<article style="flex: 1 1 460px; min-width: 0; background: #15181D; border: 1px solid #23272E; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column">
-<div class="clip" style="width: 100%; aspect-ratio: 16 / 9; background: #1C2027; display: flex; align-items: center; justify-content: center; color: #8C939D; font-size: 14px">Gameplay clip</div>
-<div style="padding: 28px; display: flex; flex-direction: column; gap: 14px">
-<div style="display: flex; flex-wrap: wrap; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px">
-<span style="background: #1F2329; color: #C9CDD3; padding: 5px 10px; border-radius: 6px">UE5</span>
-<span style="background: #1F2329; color: #C9CDD3; padding: 5px 10px; border-radius: 6px">C++</span>
-<span style="background: #1F2329; color: #C9CDD3; padding: 5px 10px; border-radius: 6px">Replication</span>
-<span style="background: #1F2329; color: #C9CDD3; padding: 5px 10px; border-radius: 6px">OnlineSubsystem</span>
-</div>
-<h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 26px; margin: 0">UE5 Multiplayer Networking Demo</h3>
-<p style="font-size: 16px; line-height: 1.65; color: #A8AEB7; margin: 0">Server-authoritative gameplay with Server RPCs, actor ownership and server-side validation of player actions. LAN sessions with room-code matchmaking, replicated PlayerState and pickups, and a delegate-driven HUD with no per-frame polling.</p>
-<a href="https://github.com/rootcoode56" style="color: #F5A524; font-weight: 500; font-size: 15px; margin-top: 4px">Code on GitHub →</a>
-</div>
-</article>
-
-<article style="flex: 1 1 460px; min-width: 0; background: #15181D; border: 1px solid #23272E; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column">
-<div class="clip" style="width: 100%; aspect-ratio: 16 / 9; background: #1C2027; display: flex; align-items: center; justify-content: center; color: #8C939D; font-size: 14px">Gameplay clip</div>
+<article class="card" style="flex: 1 1 460px; min-width: 0; background: #15181D; border: 1px solid #23272E; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column">
+<img class="thumb" src="https://i.ytimg.com/vi/h46SVSHWcTY/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/h46SVSHWcTY/hqdefault.jpg'" alt="Host and client in the UE5 Multiplayer Networking Demo" loading="lazy">
 <div style="padding: 28px; display: flex; flex-direction: column; gap: 14px">
 <div style="display: flex; flex-wrap: wrap; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px">
 <span style="background: #1F2329; color: #C9CDD3; padding: 5px 10px; border-radius: 6px">UE5</span>
 <span style="background: #1F2329; color: #C9CDD3; padding: 5px 10px; border-radius: 6px">C++</span>
 <span style="background: #1F2329; color: #C9CDD3; padding: 5px 10px; border-radius: 6px">Blueprints</span>
-<span style="background: #1F2329; color: #C9CDD3; padding: 5px 10px; border-radius: 6px">GAS</span>
+<span style="background: #1F2329; color: #C9CDD3; padding: 5px 10px; border-radius: 6px">Listen server</span>
+<span style="background: #1F2329; color: #C9CDD3; padding: 5px 10px; border-radius: 6px">Replication</span>
 </div>
-<h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 26px; margin: 0">Gameplay Ability System</h3>
-<p style="font-size: 16px; line-height: 1.65; color: #A8AEB7; margin: 0">Movement abilities (crouch, sprint and slide) built on Unreal's Gameplay Ability System. I made two builds: one in Blueprints only, and one in C++ and Blueprints.</p>
-<a href="https://github.com/rootcoode56" style="color: #F5A524; font-weight: 500; font-size: 15px; margin-top: 4px">Code on GitHub →</a>
+<h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 26px; margin: 0"><span style="font-family: 'JetBrains Mono', monospace; color: #F5A524; font-size: 0.7em; margin-right: 10px">01</span><a class="card-link" href="projects/multiplayer-demo/">UE5 Multiplayer Networking Demo</a></h3>
+<p style="font-size: 16px; line-height: 1.65; color: #A8AEB7; margin: 0">Listen-server multiplayer with the gameplay in C++: Server RPCs with server-side validation, replicated PlayerState and pickups, and room-code sessions with seamless travel. Menus and HUD in Blueprints and UMG.</p>
+<div class="card-actions">
+<a href="https://github.com/rootcoode56/UE5-Multiplayer-Networking-Demo">Code on GitHub →</a>
+<a href="https://youtu.be/h46SVSHWcTY">Watch demo →</a>
+</div>
+</div>
+</article>
+
+<article class="card" style="flex: 1 1 460px; min-width: 0; background: #15181D; border: 1px solid #23272E; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column">
+<img class="thumb" style="aspect-ratio:16/9" src="https://i.ytimg.com/vi/uC3eaT0EXSg/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/uC3eaT0EXSg/hqdefault.jpg'" alt="Stamina bar reacting to sprinting in the UE5 stamina system demo" loading="lazy">
+<div style="padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px">
+<span style="background: #1F2329; color: #C9CDD3; padding: 5px 10px; border-radius: 6px">UE5</span>
+<span style="background: #1F2329; color: #C9CDD3; padding: 5px 10px; border-radius: 6px">C++</span>
+<span style="background: #1F2329; color: #C9CDD3; padding: 5px 10px; border-radius: 6px">Delegates</span>
+<span style="background: #1F2329; color: #C9CDD3; padding: 5px 10px; border-radius: 6px">Event-driven, no Tick</span>
+</div>
+<h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 26px; margin: 0"><span style="font-family: 'JetBrains Mono', monospace; color: #F5A524; font-size: 0.7em; margin-right: 10px">02</span><a class="card-link" href="projects/stamina-system/">Gameplay Systems Engineering</a></h3>
+<p style="font-size: 16px; line-height: 1.65; color: #A8AEB7; margin: 0">A reusable C++ Actor Component that manages stamina and broadcasts every change through multicast delegates. The UI updates from those events, with no Tick and no property bindings.</p>
+<div class="card-actions"><a href="https://github.com/rootcoode56/UE5-Gameplay-Stamina-System">Code on GitHub →</a><a href="https://youtu.be/uC3eaT0EXSg">Watch demo →</a></div>
 </div>
 </article>
 </div>
 
 <div style="display: flex; flex-wrap: wrap; gap: 24px; margin-top: 24px">
-<article style="flex: 1 1 250px; min-width: 0; background: #15181D; border: 1px solid #23272E; border-radius: 14px; overflow: hidden">
-<div class="clip" style="width: 100%; aspect-ratio: 16 / 10; background: #1C2027; display: flex; align-items: center; justify-content: center; color: #8C939D; font-size: 13px">Clip</div>
+<article class="card" style="flex: 1 1 250px; min-width: 0; background: #15181D; border: 1px solid #23272E; border-radius: 14px; overflow: hidden">
+<img class="thumb" style="aspect-ratio:16/10" src="https://i.ytimg.com/vi/2W9YB6XHMW4/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/2W9YB6XHMW4/hqdefault.jpg'" alt="Character sliding in the Gameplay Ability System demo" loading="lazy">
+<div style="padding: 22px">
+<p style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8C939D; margin: 0 0 10px">UE5 · BLUEPRINTS · GAS</p>
+<h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; margin: 0 0 8px"><span style="font-family: 'JetBrains Mono', monospace; color: #F5A524; font-size: 0.7em; margin-right: 10px">03</span><a class="card-link" href="projects/gameplay-ability-system/">Gameplay Ability System</a></h3>
+<p style="font-size: 15px; line-height: 1.6; color: #A8AEB7; margin: 0">Crouching, sprinting and sliding, built as abilities on Unreal's Gameplay Ability System in Blueprints.</p>
+<div class="card-actions"><a href="https://youtu.be/2W9YB6XHMW4">Watch demo →</a></div>
+</div>
+</article>
+<article class="card" style="flex: 1 1 250px; min-width: 0; background: #15181D; border: 1px solid #23272E; border-radius: 14px; overflow: hidden">
+<img class="thumb" style="aspect-ratio:16/10" src="https://i.ytimg.com/vi/bbIqlUCHXxI/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/bbIqlUCHXxI/hqdefault.jpg'" alt="The virtual interviewer in InterviewSim" loading="lazy">
 <div style="padding: 22px">
 <p style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8C939D; margin: 0 0 10px">UE5 · C++ · FSM</p>
-<h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; margin: 0 0 8px">InterviewSim</h3>
+<h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; margin: 0 0 8px"><span style="font-family: 'JetBrains Mono', monospace; color: #F5A524; font-size: 0.7em; margin-right: 10px">04</span><a class="card-link" href="projects/interviewsim/">InterviewSim</a></h3>
 <p style="font-size: 15px; line-height: 1.6; color: #A8AEB7; margin: 0">AI interview simulator. I led the architecture and designed the interview FSM. Top 21, NSU ACM Innovation Challenge S20. Private university repo.</p>
+<div class="card-actions"><a href="https://youtu.be/bbIqlUCHXxI">Watch demo →</a></div>
 </div>
 </article>
-<article style="flex: 1 1 250px; min-width: 0; background: #15181D; border: 1px solid #23272E; border-radius: 14px; overflow: hidden">
-<div class="clip" style="width: 100%; aspect-ratio: 16 / 10; background: #1C2027; display: flex; align-items: center; justify-content: center; color: #8C939D; font-size: 13px">Clip</div>
+<article class="card" style="flex: 1 1 250px; min-width: 0; background: #15181D; border: 1px solid #23272E; border-radius: 14px; overflow: hidden">
+<img class="thumb" style="aspect-ratio:16/10" src="https://i.ytimg.com/vi/gdKJzBUvg0A/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/gdKJzBUvg0A/hqdefault.jpg'" alt="Enemy AI in the Demo Game Arena prototype" loading="lazy">
 <div style="padding: 22px">
-<p style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8C939D; margin: 0 0 10px">C++ · DELEGATES</p>
-<h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; margin: 0 0 8px">Stamina Component</h3>
-<p style="font-size: 15px; line-height: 1.6; color: #A8AEB7; margin: 0">A reusable Actor Component that broadcasts stamina changes through multicast delegates, so the UI updates without Tick.</p>
-</div>
-</article>
-<article style="flex: 1 1 250px; min-width: 0; background: #15181D; border: 1px solid #23272E; border-radius: 14px; overflow: hidden">
-<div class="clip" style="width: 100%; aspect-ratio: 16 / 10; background: #1C2027; display: flex; align-items: center; justify-content: center; color: #8C939D; font-size: 13px">Clip</div>
-<div style="padding: 22px">
-<p style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8C939D; margin: 0 0 10px">BLUEPRINTS · AI</p>
-<h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; margin: 0 0 8px">Demo Game Arena</h3>
+<p style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8C939D; margin: 0 0 10px">UE5 · BLUEPRINTS · AI</p>
+<h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; margin: 0 0 8px"><span style="font-family: 'JetBrains Mono', monospace; color: #F5A524; font-size: 0.7em; margin-right: 10px">05</span><a class="card-link" href="projects/demo-game-arena/">Demo Game Arena</a></h3>
 <p style="font-size: 15px; line-height: 1.6; color: #A8AEB7; margin: 0">An arena prototype with enemy AI, built in Blueprints.</p>
-</div>
-</article>
-<article style="flex: 1 1 250px; min-width: 0; background: #15181D; border: 1px solid #23272E; border-radius: 14px; overflow: hidden">
-<div class="clip" style="width: 100%; aspect-ratio: 16 / 10; background: #1C2027; display: flex; align-items: center; justify-content: center; color: #8C939D; font-size: 13px">Clip</div>
-<div style="padding: 22px">
-<p style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8C939D; margin: 0 0 10px">C++17 · SFML 3</p>
-<h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; margin: 0 0 8px">SFight, 2D Combat Game</h3>
-<p style="font-size: 15px; line-height: 1.6; color: #A8AEB7; margin: 0">Wave-based combat with a boss fight, per-entity state machines and enemy AI with cooldowns and an enrage phase.</p>
+<div class="card-actions"><a href="https://youtu.be/gdKJzBUvg0A">Watch demo →</a></div>
 </div>
 </article>
 </div>
