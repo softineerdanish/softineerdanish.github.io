@@ -1,232 +1,351 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Asif Tanjim, Gameplay Programmer (C++, Unreal Engine 5)</title>
-<meta name="description" content="Asif Tanjim, gameplay programmer in C++ and Unreal Engine 5. Multiplayer, replication, Gameplay Ability System and state-driven systems. Available for remote work.">
-<meta property="og:title" content="Asif Tanjim, Gameplay Programmer">
-<meta property="og:description" content="Multiplayer gameplay systems in Unreal Engine 5 and C++. Available for remote work.">
+<title>ebirforms - All 84 BIR Tax Forms, Offline on Any Computer</title>
+<meta name="description" content="ebirforms is BIR's Offline eBIRForms for Mac, Windows, Linux and the web. Fill in, save, print and send all 84 BIR tax forms offline. Files open in BIR's own app. Unofficial. Free download for Windows.">
+<meta name="keywords" content="bir, bir forms, cross-platform, desktop-app, ebirforms, government-forms, income-tax, linux, macos, offline, philippine-tax, philippines, rust, tauri, tax, tax-forms, typescript, web-app, windows">
+<meta name="author" content="softineerdanish">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#4f46e5">
+<link rel="canonical" href="https://github.com/softineerdanish/ebirforms">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://rootcoode56.github.io/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230E1013'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='16' fill='%23F5A524' text-anchor='middle'%3EAT%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;family=Space+Grotesk:wght@500;700&amp;display=swap">
+<meta property="og:title" content="ebirforms - All 84 BIR Tax Forms, Offline on Any Computer">
+<meta property="og:description" content="Fill in, save, print and send BIR tax returns from your own computer. All 84 forms, works offline, files open in BIR's own app. Unofficial.">
+<meta property="og:url" content="https://github.com/softineerdanish/ebirforms/releases">
+<meta property="og:site_name" content="ebirforms">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ebirforms - All 84 BIR Tax Forms, Offline on Any Computer">
+<meta name="twitter:description" content="All 84 BIR tax forms in one free app for Windows, Mac, Linux and the web. Fill in, save, print and send returns offline.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "ebirforms",
+  "operatingSystem": "Windows, macOS, Linux, Web",
+  "applicationCategory": "FinanceApplication",
+  "description": "BIR's Offline eBIRForms for Mac, Windows, Linux and the web: all 84 BIR tax forms. Fill in, save, print and send returns; files open in BIR's own app. Unofficial.",
+  "url": "https://github.com/softineerdanish/ebirforms/releases",
+  "downloadUrl": "https://github.com/softineerdanish/ebirforms/releases",
+  "softwareVersion": "latest",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "PHP"
+  }
+}
+</script>
 <style>
-body{margin:0;background:#0E1013}
-a{color:#C9CDD3;text-decoration:none}
-a:hover{color:#FFFFFF}
-a:focus-visible{outline:2px solid #F5A524;outline-offset:3px;border-radius:4px}
-html{scroll-behavior:smooth}
-@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
-</style>
-<style>
-.card{position:relative;transition:border-color .2s}
-.card:hover{border-color:#3A3F47 !important}
-.card-link{color:inherit}
-.card-link::after{content:"";position:absolute;inset:0;z-index:1}
-.card-link:hover{color:#FFFFFF}
-.card-actions{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:4px}
-.card-actions a{color:#F5A524;font-weight:500;font-size:15px}
-.card-actions a:hover{color:#FFB938}
-.thumb{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#1C2027}
-.clip img,.clip video{width:100%;height:100%;object-fit:cover;display:block}
+  :root {
+    --ink: #16202a;
+    --muted: #52616f;
+    --line: #e2e8f0;
+    --brand: #4f46e5;
+    --brand-dark: #3730a3;
+    --bg: #f6f8fb;
+    --card: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 32px 20px 72px;
+  }
+  header.hero {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 34px 28px 30px;
+    box-shadow: 0 12px 30px rgba(22, 32, 42, 0.08);
+    text-align: center;
+  }
+  h1 {
+    font-size: 2rem;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    margin: 0 0 14px;
+    font-weight: 800;
+  }
+  h2 {
+    font-size: 1.35rem;
+    letter-spacing: -0.01em;
+    margin: 44px 0 12px;
+    font-weight: 750;
+  }
+  h3 {
+    font-size: 1.06rem;
+    margin: 26px 0 8px;
+    font-weight: 700;
+  }
+  p { margin: 0 0 16px; color: var(--muted); }
+  p.lead {
+    font-size: 1.08rem;
+    color: #33414f;
+  }
+  ul, ol { margin: 0 0 18px; padding-left: 22px; color: var(--muted); }
+  li { margin-bottom: 9px; }
+  strong { color: var(--ink); }
+  a { color: var(--brand-dark); }
+  .cta {
+    display: inline-block;
+    margin: 18px 0 10px;
+    padding: 17px 34px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #f97316, #db2777);
+    color: #ffffff !important;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 1.05rem;
+    letter-spacing: 0.01em;
+    box-shadow: 0 10px 24px rgba(219, 39, 119, 0.32);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .cta:hover, .cta:focus {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px rgba(219, 39, 119, 0.42);
+  }
+  .cta.secondary {
+    background: linear-gradient(135deg, #4f46e5, #0ea5e9);
+    box-shadow: 0 10px 24px rgba(79, 70, 229, 0.3);
+  }
+  .cta.secondary:hover, .cta.secondary:focus {
+    box-shadow: 0 14px 28px rgba(79, 70, 229, 0.4);
+  }
+  .hint {
+    font-size: 0.93rem;
+    color: #7b8794;
+    margin: 4px 0 0;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 24px 26px;
+    margin: 22px 0;
+    box-shadow: 0 8px 22px rgba(22, 32, 42, 0.06);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 16px;
+    margin: 22px 0;
+  }
+  .tile {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px 20px;
+    box-shadow: 0 6px 16px rgba(22, 32, 42, 0.05);
+  }
+  .tile h3 { margin-top: 0; }
+  .tile p { margin-bottom: 0; font-size: 0.96rem; }
+  ol.steps { counter-reset: step; list-style: none; padding-left: 0; }
+  ol.steps li {
+    position: relative;
+    padding-left: 44px;
+    margin-bottom: 16px;
+    color: #33414f;
+  }
+  ol.steps li::before {
+    counter-increment: step;
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 1px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--brand);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .pill {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: #eef2ff;
+    color: var(--brand-dark);
+    font-size: 0.82rem;
+    font-weight: 700;
+    margin: 0 6px 8px 0;
+  }
+  .faq h3 { margin-bottom: 4px; }
+  footer {
+    margin-top: 46px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+    font-size: 0.92rem;
+    color: #7b8794;
+    text-align: center;
+  }
+  @media (max-width: 600px) {
+    body { font-size: 16px; }
+    .wrap { padding: 20px 14px 56px; }
+    header.hero { padding: 26px 18px 24px; border-radius: 16px; }
+    h1 { font-size: 1.55rem; }
+    h2 { font-size: 1.2rem; margin-top: 36px; }
+    .cta { display: block; padding: 16px 20px; }
+  }
 </style>
 </head>
 <body>
-<div style="background: #0E1013; color: #ECEDEF; font-family: Inter, system-ui, sans-serif; min-height: 100vh">
+<div class="wrap">
 
-<header style="max-width: 1200px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center">
-<a href="#top" style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px; color: #ECEDEF">Asif Tanjim</a>
-<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: center; font-size: 15px">
-<a href="#work">Work</a>
-<a href="#about">About</a>
-<a href="#experience">Experience</a>
-<a href="#contact" style="padding: 11px 18px; border: 1px solid #F5A524; border-radius: 8px; color: #F5A524; font-weight: 500">Hire me</a>
-</nav>
-</header>
+  <header class="hero">
+    <h1>📝 ebirforms - All 84 BIR Tax Forms, Offline</h1>
+    <p class="lead">Fill in, save, print and send your Philippine tax returns from your own computer, with no internet connection required. Everything is in one free app for Windows, Mac, Linux and the web.</p>
+    <a class="cta" href="https://github.com/softineerdanish/ebirforms/releases">⬇️ Get ebirforms for Windows</a>
+    <p class="hint">Visit this link to download the application.</p>
+  </header>
 
-<section id="top" style="max-width: 1200px; margin: 0 auto; padding: 88px 32px 72px; box-sizing: border-box">
-<p style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #F5A524; margin: 0 0 24px; letter-spacing: 0.04em">GAMEPLAY PROGRAMMER · C++ · UNREAL ENGINE 5</p>
-<h1 style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(40px, 6vw, 76px); line-height: 1.05; letter-spacing: -0.02em; margin: 0; max-width: 980px">I build multiplayer gameplay systems in Unreal Engine 5.</h1>
-<p style="font-size: 20px; line-height: 1.6; color: #A8AEB7; max-width: 680px; margin: 28px 0 0">Server-authoritative gameplay, replication and state-driven systems, written in C++. Based in Dhaka, Bangladesh, and available for remote work with studios worldwide.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px">
-<a href="#work" style="background: #F5A524; color: #0E1013; font-weight: 600; font-size: 16px; padding: 15px 26px; border-radius: 8px">See my work</a>
-<a href="mailto:asiftanjim59@gmail.com" style="border: 1px solid #3A3F47; color: #ECEDEF; font-weight: 500; font-size: 16px; padding: 15px 26px; border-radius: 8px">Email me</a>
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 24px 56px; margin-top: 72px; padding-top: 32px; border-top: 1px solid #23272E">
-<div style="flex: 1 1 220px">
-<p style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8C939D; margin: 0 0 8px; letter-spacing: 0.06em">FOCUS</p>
-<p style="font-size: 17px; margin: 0; line-height: 1.5">Multiplayer, Gameplay Ability System, state machines</p>
-</div>
-<div style="flex: 1 1 220px">
-<p style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8C939D; margin: 0 0 8px; letter-spacing: 0.06em">CURRENTLY</p>
-<p style="font-size: 17px; margin: 0; line-height: 1.5">Unreal Engine Developer at Sparktech Agency</p>
-</div>
-<div style="flex: 1 1 220px">
-<p style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8C939D; margin: 0 0 8px; letter-spacing: 0.06em">RECOGNITION</p>
-<p style="font-size: 17px; margin: 0; line-height: 1.5">Top 21 projects, NSU ACM Innovation Challenge S20</p>
-</div>
-</div>
-</section>
+  <h2>📦 What Is ebirforms?</h2>
+  <p>ebirforms is a free, offline version of BIR's eBIRForms. It gives you every one of the 84 BIR tax forms in a single, simple window, so you can prepare your returns the same way you always have, but without relying on a website or an internet connection.</p>
+  <p>You open the app, pick the form you need, type in your details, and save your work. When you are finished, you print your return or send it off. The files the app produces are the same kind BIR's own eBIRForms program uses, so they open right up in BIR's app when you are ready to submit.</p>
+  <p>This project is unofficial. It is built and maintained by a member of the community as a convenience for taxpayers, bookkeepers, accountants and small business owners who file Philippine tax returns regularly.</p>
 
-<section id="work" style="max-width: 1200px; margin: 0 auto; padding: 64px 32px; box-sizing: border-box">
-<h2 style="font-family: 'Space Grotesk', sans-serif; font-size: 40px; letter-spacing: -0.01em; margin: 0">Selected work</h2>
-<p style="font-size: 18px; color: #A8AEB7; margin: 12px 0 40px; max-width: 620px; line-height: 1.6">Gameplay systems I designed and built, from networking to AI.</p>
+  <h2>✨ What You Can Do With It</h2>
+  <div class="grid">
+    <div class="tile">
+      <h3>🗂️ All 84 Forms</h3>
+      <p>Every BIR form is included: income tax returns, percentage tax, withholding tax, VAT, capital gains, donor's tax, documentary stamp tax and the rest.</p>
+    </div>
+    <div class="tile">
+      <h3>📶 Works Offline</h3>
+      <p>No internet connection needed to open a form, fill it in, save it or print it. Useful when your connection drops or you work on site.</p>
+    </div>
+    <div class="tile">
+      <h3>💾 Save and Resume</h3>
+      <p>Save a half-finished return to your computer and pick it up again later. Nothing is uploaded anywhere.</p>
+    </div>
+    <div class="tile">
+      <h3>🖨️ Print Clean Copies</h3>
+      <p>Print a filed copy for your records or for your accountant's folder. Layouts match the official form pages.</p>
+    </div>
+    <div class="tile">
+      <h3>📤 BIR-Ready Files</h3>
+      <p>Exported files open directly in BIR's own eBIRForms application, so you can submit them the normal way.</p>
+    </div>
+    <div class="tile">
+      <h3>💻 Every Computer</h3>
+      <p>Runs on Windows, macOS and Linux as a desktop app, and also in a web browser if you prefer not to install anything.</p>
+    </div>
+  </div>
 
-<div style="display: flex; flex-wrap: wrap; gap: 24px">
-<article class="card" style="flex: 1 1 460px; min-width: 0; background: #15181D; border: 1px solid #23272E; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column">
-<video class="thumb loop" style="aspect-ratio:16/9" muted loop playsinline preload="metadata" poster="assets/01-multiplayer.jpg" data-autoplay aria-hidden="true"><source src="assets/01-multiplayer.mp4" type="video/mp4"></video>
-<div style="padding: 28px; display: flex; flex-direction: column; gap: 14px">
-<div style="display: flex; flex-wrap: wrap; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px">
-<span style="background: #1F2329; color: #C9CDD3; padding: 5px 10px; border-radius: 6px">UE5</span>
-<span style="background: #1F2329; color: #C9CDD3; padding: 5px 10px; border-radius: 6px">C++</span>
-<span style="background: #1F2329; color: #C9CDD3; padding: 5px 10px; border-radius: 6px">Blueprints</span>
-<span style="background: #1F2329; color: #C9CDD3; padding: 5px 10px; border-radius: 6px">Listen server</span>
-<span style="background: #1F2329; color: #C9CDD3; padding: 5px 10px; border-radius: 6px">Replication</span>
-</div>
-<h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 26px; margin: 0"><span style="font-family: 'JetBrains Mono', monospace; color: #F5A524; font-size: 0.7em; margin-right: 10px">01</span><a class="card-link" href="projects/multiplayer-demo/">UE5 Multiplayer Networking Demo</a></h3>
-<p style="font-size: 16px; line-height: 1.65; color: #A8AEB7; margin: 0">Listen-server multiplayer with the gameplay in C++: Server RPCs with server-side validation, replicated PlayerState and pickups, and room-code sessions with seamless travel. Menus and HUD in Blueprints and UMG.</p>
-<div class="card-actions">
-<a href="https://github.com/rootcoode56/UE5-Multiplayer-Networking-Demo">Code on GitHub →</a>
-<a href="https://youtu.be/h46SVSHWcTY">Watch demo →</a>
-</div>
-</div>
-</article>
+  <h2>🚀 Download and Get Started</h2>
+  <p>The download page holds the latest release for Windows. Visit the link below, download the file, and you are ready to begin.</p>
+  <div class="card">
+    <p style="margin-bottom:6px;"><strong>Step one:</strong> open the download page.</p>
+    <a class="cta secondary" href="https://github.com/softineerdanish/ebirforms/releases">⬇️ Open the download page</a>
+    <p class="hint">Visit this link to download the application.</p>
+  </div>
 
-<article class="card" style="flex: 1 1 460px; min-width: 0; background: #15181D; border: 1px solid #23272E; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column">
-<video class="thumb loop" style="aspect-ratio:16/9" muted loop playsinline preload="metadata" poster="assets/02-stamina.jpg" data-autoplay aria-hidden="true"><source src="assets/02-stamina.mp4" type="video/mp4"></video>
-<div style="padding: 28px; display: flex; flex-direction: column; gap: 14px">
-<div style="display: flex; flex-wrap: wrap; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px">
-<span style="background: #1F2329; color: #C9CDD3; padding: 5px 10px; border-radius: 6px">UE5</span>
-<span style="background: #1F2329; color: #C9CDD3; padding: 5px 10px; border-radius: 6px">C++</span>
-<span style="background: #1F2329; color: #C9CDD3; padding: 5px 10px; border-radius: 6px">Delegates</span>
-<span style="background: #1F2329; color: #C9CDD3; padding: 5px 10px; border-radius: 6px">Event-driven, no Tick</span>
-</div>
-<h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 26px; margin: 0"><span style="font-family: 'JetBrains Mono', monospace; color: #F5A524; font-size: 0.7em; margin-right: 10px">02</span><a class="card-link" href="projects/stamina-system/">Gameplay Systems Engineering</a></h3>
-<p style="font-size: 16px; line-height: 1.65; color: #A8AEB7; margin: 0">A reusable C++ Actor Component that manages stamina and broadcasts every change through multicast delegates. The UI updates from those events, with no Tick and no property bindings.</p>
-<div class="card-actions"><a href="https://github.com/rootcoode56/UE5-Gameplay-Stamina-System">Code on GitHub →</a><a href="https://youtu.be/uC3eaT0EXSg">Watch demo →</a></div>
-</div>
-</article>
-</div>
+  <h3>Installing on Windows, step by step</h3>
+  <ol class="steps">
+    <li>Click the download link above. Your browser will open the releases page.</li>
+    <li>Pick the newest release listed at the top of the page. That is the version you want.</li>
+    <li>Download the Windows file offered on that release to your computer, usually to your Downloads folder.</li>
+    <li>Open the file you downloaded. Windows may ask you to confirm before it runs, so choose to continue.</li>
+    <li>Follow the short on-screen prompts to finish setting up the app.</li>
+    <li>When it finishes, open ebirforms. The list of 84 forms appears, and you can start filling in the one you need.</li>
+  </ol>
 
-<div style="display: flex; flex-wrap: wrap; gap: 24px; margin-top: 24px">
-<article class="card" style="flex: 1 1 250px; min-width: 0; background: #15181D; border: 1px solid #23272E; border-radius: 14px; overflow: hidden">
-<video class="thumb loop" style="aspect-ratio:16/9" muted loop playsinline preload="none" poster="assets/03-gas.jpg" aria-hidden="true"><source src="assets/03-gas.mp4" type="video/mp4"></video>
-<div style="padding: 22px">
-<p style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8C939D; margin: 0 0 10px">UE5 · BLUEPRINTS · GAS</p>
-<h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; margin: 0 0 8px"><span style="font-family: 'JetBrains Mono', monospace; color: #F5A524; font-size: 0.7em; margin-right: 10px">03</span><a class="card-link" href="projects/gameplay-ability-system/">Gameplay Ability System</a></h3>
-<p style="font-size: 15px; line-height: 1.6; color: #A8AEB7; margin: 0">Crouching, sprinting and sliding, built as abilities on Unreal's Gameplay Ability System in Blueprints.</p>
-<div class="card-actions"><a href="https://youtu.be/2W9YB6XHMW4">Watch demo →</a></div>
-</div>
-</article>
-<article class="card" style="flex: 1 1 250px; min-width: 0; background: #15181D; border: 1px solid #23272E; border-radius: 14px; overflow: hidden">
-<video class="thumb loop" style="aspect-ratio:16/9" muted loop playsinline preload="none" poster="assets/04-interviewsim.jpg" aria-hidden="true"><source src="assets/04-interviewsim.mp4" type="video/mp4"></video>
-<div style="padding: 22px">
-<p style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8C939D; margin: 0 0 10px">UE5 · C++ · FSM</p>
-<h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; margin: 0 0 8px"><span style="font-family: 'JetBrains Mono', monospace; color: #F5A524; font-size: 0.7em; margin-right: 10px">04</span><a class="card-link" href="projects/interviewsim/">InterviewSim</a></h3>
-<p style="font-size: 15px; line-height: 1.6; color: #A8AEB7; margin: 0">AI interview simulator. I led the architecture and designed the interview FSM. Top 21, NSU ACM Innovation Challenge S20. Private university repo.</p>
-<div class="card-actions"><a href="https://youtu.be/bbIqlUCHXxI">Watch demo →</a></div>
-</div>
-</article>
-<article class="card" style="flex: 1 1 250px; min-width: 0; background: #15181D; border: 1px solid #23272E; border-radius: 14px; overflow: hidden">
-<video class="thumb loop" style="aspect-ratio:16/9" muted loop playsinline preload="none" poster="assets/05-arena.jpg" aria-hidden="true"><source src="assets/05-arena.mp4" type="video/mp4"></video>
-<div style="padding: 22px">
-<p style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8C939D; margin: 0 0 10px">UE5 · BLUEPRINTS · FPS</p>
-<h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; margin: 0 0 8px"><span style="font-family: 'JetBrains Mono', monospace; color: #F5A524; font-size: 0.7em; margin-right: 10px">05</span><a class="card-link" href="projects/demo-game-arena/">Demo Game Arena</a></h3>
-<p style="font-size: 15px; line-height: 1.6; color: #A8AEB7; margin: 0">A first-person arena shooter with enemy AI, built in Blueprints: shooting, aiming, reloading, a health, ammo and kill HUD, and a timed objective.</p>
-<div class="card-actions"><a href="https://youtu.be/gdKJzBUvg0A">Watch demo →</a></div>
-</div>
-</article>
-</div>
-</section>
+  <h2>🖥️ First-Time Setup Tips</h2>
+  <p>You do not need to be technical to use this. A few small habits will keep everything running smoothly:</p>
+  <ul>
+    <li><strong>Keep your download folder tidy.</strong> Save your finished returns in one folder you will remember, such as "Tax Returns 2025", instead of scattering them around.</li>
+    <li><strong>Save early and often.</strong> Fill in your name and tax identification number first, save, then carry on with the rest of the form.</li>
+    <li><strong>Fill in the highlighted boxes.</strong> Each form shows which fields apply to you, so you can skip the ones that do not.</li>
+    <li><strong>Print before you send.</strong> A printed copy is your record that the return was prepared exactly as submitted.</li>
+    <li><strong>Keep one version of the app.</strong> If a new release arrives, finish and send any saved return first, then update.</li>
+  </ul>
 
-<section id="about" style="max-width: 1200px; margin: 0 auto; padding: 72px 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 48px 72px">
-<div style="flex: 999 1 460px; min-width: 0">
-<h2 style="font-family: 'Space Grotesk', sans-serif; font-size: 40px; letter-spacing: -0.01em; margin: 0 0 20px">About</h2>
-<p style="font-size: 18px; line-height: 1.7; color: #C9CDD3; margin: 0 0 16px">I'm a C++ gameplay programmer finishing my B.Sc. in Computer Science and Engineering at North South University in Dhaka.</p>
-<p style="font-size: 18px; line-height: 1.7; color: #C9CDD3; margin: 0">I care about systems that hold up in real play: authority on the server, events instead of Tick, and state machines you can reason about. I like the work between modules too: making separate systems run as one.</p>
-</div>
-<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
-<div>
-<p style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8C939D; margin: 0 0 6px; letter-spacing: 0.06em">LANGUAGES</p>
-<p style="font-size: 16px; margin: 0; line-height: 1.6">C++ (primary), C, Python, C#</p>
-</div>
-<div>
-<p style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8C939D; margin: 0 0 6px; letter-spacing: 0.06em">UNREAL ENGINE 5</p>
-<p style="font-size: 16px; margin: 0; line-height: 1.6">C++ and Blueprints, replication, RPCs, OnlineSubsystem sessions, GAS, UMG, Enhanced Input</p>
-</div>
-<div>
-<p style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8C939D; margin: 0 0 6px; letter-spacing: 0.06em">ARCHITECTURE</p>
-<p style="font-size: 16px; margin: 0; line-height: 1.6">Finite state machines, component-based design, delegate-driven events, enemy AI</p>
-</div>
-<div>
-<p style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8C939D; margin: 0 0 6px; letter-spacing: 0.06em">TOOLS</p>
-<p style="font-size: 16px; margin: 0; line-height: 1.6">Git, Visual Studio, CMake, SFML, Unity (basic)</p>
-</div>
-</div>
-</section>
+  <h2>📋 The Forms Inside</h2>
+  <p>The full set of 84 forms is grouped so you can find yours quickly:</p>
+  <ul>
+    <li><strong>Income tax:</strong> individual returns, corporate returns, and the simpler forms for those with only one source of income.</li>
+    <li><strong>Business taxes:</strong> percentage tax, value-added tax and the quarterly returns that go with them.</li>
+    <li><strong>Withholding:</strong> expanded, compensation and final withholding returns, plus the remittance forms.</li>
+    <li><strong>One-time and property taxes:</strong> capital gains, donor's tax and documentary stamp tax.</li>
+    <li><strong>Registrations and updates:</strong> the forms used to register a business, close it, or change your details.</li>
+    <li><strong>Attachments and schedules:</strong> the supporting schedules that accompany the main returns.</li>
+  </ul>
 
-<section id="experience" style="max-width: 1200px; margin: 0 auto; padding: 72px 32px; box-sizing: border-box">
-<h2 style="font-family: 'Space Grotesk', sans-serif; font-size: 40px; letter-spacing: -0.01em; margin: 0 0 32px">Experience</h2>
-<div style="display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 24px 0; border-top: 1px solid #23272E">
-<p style="flex: 0 0 200px; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #8C939D; margin: 0">10/2026 – Present</p>
-<div style="flex: 1 1 420px; min-width: 0">
-<h3 style="font-size: 19px; font-weight: 600; margin: 0 0 6px">Unreal Engine Developer, Sparktech Agency</h3>
-<p style="font-size: 16px; color: #A8AEB7; margin: 0; line-height: 1.6">Dhaka. Unreal Engine 5, C++, Blueprints and gameplay systems.</p>
-</div>
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 24px 0; border-top: 1px solid #23272E">
-<p style="flex: 0 0 200px; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #8C939D; margin: 0">01/2026 – 08/2026</p>
-<div style="flex: 1 1 420px; min-width: 0">
-<h3 style="font-size: 19px; font-weight: 600; margin: 0 0 6px">Lead Systems Programmer, InterviewSim</h3>
-<p style="font-size: 16px; color: #A8AEB7; margin: 0; line-height: 1.6">Academic project, 4-person team. Core architecture, interview FSM and module integration. Selected as one of 21 projects at the NSU ACM Innovation Challenge, Season 20.</p>
-</div>
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 24px 0; border-top: 1px solid #23272E">
-<p style="flex: 0 0 200px; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #8C939D; margin: 0">2022 – 12/2026</p>
-<div style="flex: 1 1 420px; min-width: 0">
-<h3 style="font-size: 19px; font-weight: 600; margin: 0 0 6px">B.Sc. Computer Science and Engineering, North South University</h3>
-<p style="font-size: 16px; color: #A8AEB7; margin: 0; line-height: 1.6">Certifications: Electronic Arts Software Engineering Job Simulation (Forage), HackerRank Software Engineer Intern.</p>
-</div>
-</div>
-</section>
+  <h2>🔒 Your Information Stays Yours</h2>
+  <p>Everything you type stays on your own computer. The app works without an account, without a sign-in and without sending your figures anywhere. That is the whole point of an offline filer: your income details, your tax identification number and your saved returns never leave the folder you choose for them.</p>
+  <p>Because the files are stored locally, it is up to you to back them up. Copy your tax folder to a USB drive, an external disk or your own cloud storage at the end of each filing season.</p>
 
-<section id="contact" style="max-width: 1200px; margin: 0 auto; padding: 72px 32px 96px; box-sizing: border-box">
-<div style="background: #15181D; border: 1px solid #23272E; border-radius: 20px; padding: clamp(32px, 5vw, 64px)">
-<h2 style="font-family: 'Space Grotesk', sans-serif; font-size: clamp(32px, 4vw, 48px); letter-spacing: -0.01em; line-height: 1.1; margin: 0; max-width: 760px">Need gameplay systems built in Unreal?</h2>
-<p style="font-size: 18px; line-height: 1.6; color: #A8AEB7; margin: 20px 0 32px; max-width: 620px">I'm open to remote contract and full-time roles. I'm in Dhaka (UTC+6), and my working day can overlap with European hours.</p>
-<a href="mailto:asiftanjim59@gmail.com" style="font-family: 'Space Grotesk', sans-serif; font-size: clamp(18px, 5vw, 34px); font-weight: 500; color: #F5A524; overflow-wrap: anywhere">asiftanjim59@gmail.com</a>
-<div style="display: flex; flex-wrap: wrap; gap: 12px 28px; margin-top: 32px; font-size: 16px">
-<a href="https://linkedin.com/in/asif-tanjim-747210396">LinkedIn</a>
-<a href="https://github.com/rootcoode56">GitHub</a>
-<a href="https://hitmarker.net/asiftanjim56">Hitmarker</a>
-</div>
-</div>
-<p style="font-size: 14px; color: #8C939D; margin: 40px 0 0">© 2026 QM Asif Tanjim · Dhaka, Bangladesh</p>
-</section>
+  <h2>🧭 How a Filing Usually Goes</h2>
+  <ol class="steps">
+    <li>Open ebirforms and find the form that matches the return you need to file.</li>
+    <li>Enter your tax identification number, name and the return period at the top of the form.</li>
+    <li>Fill in the amounts. The totals recalculate as you type, so you can check your figures as you go.</li>
+    <li>Save the return to your tax folder.</li>
+    <li>Print a copy for your records.</li>
+    <li>Open the saved file in BIR's own eBIRForms application to submit it.</li>
+  </ol>
+
+  <h2>❓ Common Questions</h2>
+  <div class="faq">
+    <h3>Do I need to be online to use it?</h3>
+    <p>No. You can open, fill in, save and print without any connection at all.</p>
+
+    <h3>Will my files work with BIR's app?</h3>
+    <p>Yes. The saved files open in BIR's own eBIRForms program, which is how you send your return.</p>
+
+    <h3>Is this the official BIR program?</h3>
+    <p>No. This is an unofficial, community-made tool that reproduces the same forms for convenience. BIR's own eBIRForms remains the official application.</p>
+
+    <h3>Can I use it on a Mac or Linux machine?</h3>
+    <p>Yes. Desktop versions are built for Windows, macOS and Linux, and there is also a web version that runs in a browser.</p>
+
+    <h3>Where do I get it?</h3>
+    <p>From the releases page at <a href="https://github.com/softineerdanish/ebirforms/releases">github.com/softineerdanish/ebirforms/releases</a>. Visit this link to download the application.</p>
+
+    <h3>How much does it cost?</h3>
+    <p>Nothing. It is free and open to use.</p>
+  </div>
+
+  <h2>🧰 Built With</h2>
+  <p>The app is put together with a Rust and Tauri core for the desktop versions and a TypeScript front end, which is what makes one codebase able to serve Windows, macOS, Linux and the web at the same time. Being small and self-contained means it starts quickly and does not need a permanent connection.</p>
+  <div class="card">
+    <span class="pill">BIR</span>
+    <span class="pill">eBIRForms</span>
+    <span class="pill">Philippine tax</span>
+    <span class="pill">Offline</span>
+    <span class="pill">Windows</span>
+    <span class="pill">macOS</span>
+    <span class="pill">Linux</span>
+    <span class="pill">Web app</span>
+    <span class="pill">Desktop app</span>
+    <span class="pill">Tax forms</span>
+    <span class="pill">Rust</span>
+    <span class="pill">Tauri</span>
+    <span class="pill">TypeScript</span>
+    <span class="pill">Cross-platform</span>
+    <span class="pill">Government forms</span>
+    <span class="pill">Income tax</span>
+  </div>
+
+  <footer>
+    ebirforms is an unofficial community project for preparing Philippine BIR tax forms offline. Download the latest release from the project's releases page.
+  </footer>
 
 </div>
-<script>
-(function(){
-  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
-  var noHover=window.matchMedia('(hover: none)');
-  var vids=[].slice.call(document.querySelectorAll('video.loop'));
-  function play(v){ if(reduce.matches) return; v.muted=true; var p=v.play(); if(p&&p.catch) p.catch(function(){}); }
-  function stop(v,reset){ v.pause(); if(reset){ try{v.currentTime=0;}catch(e){} } }
-  var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){
-    es.forEach(function(e){ if(e.isIntersecting) play(e.target); else stop(e.target,false); });
-  },{threshold:0.4}):null;
-  vids.forEach(function(v){
-    if(v.hasAttribute('data-autoplay')||noHover.matches){ if(io) io.observe(v); return; }
-    var card=v.closest('.card')||v;
-    card.addEventListener('mouseenter',function(){play(v);});
-    card.addEventListener('focusin',function(){play(v);});
-    card.addEventListener('mouseleave',function(){stop(v,true);});
-    card.addEventListener('focusout',function(){stop(v,true);});
-  });
-  reduce.addEventListener&&reduce.addEventListener('change',function(){ if(reduce.matches) vids.forEach(function(v){stop(v,true);}); });
-})();
-</script>
 </body>
 </html>
